@@ -139,16 +139,18 @@ public class SpendingView extends BorderPane {
         return summaryButton;
     }
 
+    // MARK: clearList
     public void clearList() {
         listContainer.getChildren().clear();
     }
 
-
+    // Mark: setOnDelete
     public void setOnDelete(Consumer<Integer> handler) {
         this.onDeleteHandler = handler;
     }
 
 
+    // MARK: getOpenModalButton
     public Button getOpenModalButton() {
         return openAddModalButton;
     }

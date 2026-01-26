@@ -9,9 +9,24 @@ public class SpendingPresenter extends AbstractPresenter<SpendingView> {
 
     public SpendingPresenter(Model model, SpendingView view) {
         super(model, view);
+
+        // set action for summary button
         this.view.getSummaryButton().setOnAction(e -> {
             if (onShowSummary != null)
                 onShowSummary.run();
+        });
+
+        // set on delete
+        this.view.setOnDelete(id -> {
+            model.deleteExpense(id);
+            updateView();
+        });
+
+        this.view.getOpenModalButton().setOnAction(e -> {
+            view.showAddExpenseModal(newExpense -> {
+                model.addExpense(newExpense);
+                updateView();
+            });
         });
 
         updateView();
@@ -26,11 +41,19 @@ public class SpendingPresenter extends AbstractPresenter<SpendingView> {
         return "Expenses";
     }
 
+    @Override
     public void updateView() {
-        int i = 1;
+        
+        this.view.clearList();
+
         for (Expense e : model.getExpenses()) {
-            view.addExpenseRow(i++, e.getName(), e.getCategory().name(),
-                    e.getCategory().color, e.getAmount());
+            view.addExpenseRow(
+                e.getId(), 
+                e.getName(),
+                e.getCategory().name(),
+                e.getCategory().color,
+                e.getAmount()
+            );
         }
     }
 }
