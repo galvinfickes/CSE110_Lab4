@@ -95,8 +95,6 @@ public class SpendingView extends BorderPane {
     }
 
 
-
-
     // MARK: showAddExpenseModal
     public void showAddExpenseModal(Consumer<Expense> onSave) {
         Stage modal = new Stage();
