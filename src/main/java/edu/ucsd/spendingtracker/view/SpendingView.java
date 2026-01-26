@@ -86,7 +86,7 @@ public class SpendingView extends BorderPane {
         deleteBtn.setStyle("-fx-background-color: #ff6961; -fx-text-fill: white;");
         deleteBtn.setOnAction(e -> {
             if (onDeleteHandler != null)
-                onDeleteHandler.accept(id);
+                onDeleteHandler.accept(idx);
         });
 
 
@@ -150,7 +150,7 @@ public class SpendingView extends BorderPane {
 
 
     public Button getOpenModalButton() {
-        return openAddModalBtn;
+        return openAddModalButton;
     }
 
 }
