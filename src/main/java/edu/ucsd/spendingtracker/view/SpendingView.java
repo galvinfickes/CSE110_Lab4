@@ -1,34 +1,59 @@
 package edu.ucsd.spendingtracker.view;
 
+import java.util.function.Consumer;
+
+import edu.ucsd.spendingtracker.model.Category;
+import edu.ucsd.spendingtracker.model.Expense;
+
 import javafx.geometry.*;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.scene.text.*;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class SpendingView extends BorderPane {
     private VBox listContainer;
     private Button summaryButton;
+    private Button openAddModalButton;
+    private Consumer<Integer> onDeleteHandler;
 
-    public SpendingView() {
-        VBox headerBox = new VBox(10);
+        public SpendingView() {
+        VBox headerBox = new VBox(15);
         headerBox.setAlignment(Pos.CENTER);
         headerBox.setPadding(new Insets(20));
 
+
         Text title = new Text("Spending Tracker");
-        title.setStyle("-fx-font-weight: bold; -fx-font-size: 24;");
+        title.setStyle("-fx-font-weight: bold; -fx-font-size: 26;");
+
+
+        HBox navBox = new HBox(10);
+        navBox.setAlignment(Pos.CENTER);
+
+
         summaryButton = new Button("View Summary");
-        headerBox.getChildren().addAll(title, summaryButton);
+        openAddModalButton = new Button("Add New Expense +");
+        openAddModalButton.setStyle("-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold;");
+
+
+        navBox.getChildren().addAll(openAddModalButton, summaryButton);
+        headerBox.getChildren().addAll(title, navBox);
+
 
         listContainer = new VBox(5);
         ScrollPane scroller = new ScrollPane(listContainer);
         scroller.setFitToWidth(true);
         scroller.setStyle("-fx-background-color: transparent; -fx-background: #FFFFFF;");
 
+
         this.setTop(headerBox);
         this.setCenter(scroller);
         this.setPadding(new Insets(0, 25, 20, 25));
         this.setStyle("-fx-background-color: #FFFFFF;");
     }
+
 
     public void addExpenseRow(int idx, String name, String catName, String color, double amount) {
         HBox row = new HBox(10);
@@ -51,6 +76,45 @@ public class SpendingView extends BorderPane {
         row.getChildren().addAll(new Label(idx + "."), nameL, catL, amtL);
         listContainer.getChildren().add(row);
     }
+
+
+    public void showAddExpenseModal(Consumer<Expense> onSave) {
+        Stage modal = new Stage();
+        modal.initModality(Modality.APPLICATION_MODAL); // Blocks the main window
+        modal.setTitle("Add New Expense");
+
+
+        VBox layout = new VBox(15);
+        layout.setPadding(new Insets(20));
+        layout.setAlignment(Pos.CENTER);
+
+
+        TextField nameField = new TextField();
+        nameField.setPromptText("Expense Name");
+        TextField amountField = new TextField();
+        amountField.setPromptText("Amount");
+
+        ComboBox<Category> categoryBox = new ComboBox<>();
+        categoryBox.getItems().setAll(Category.values());
+
+
+        Button saveBtn = new Button("Save Expense");
+        saveBtn.setOnAction(e -> {
+            try {
+                double amount = Double.parseDouble(amountField.getText());
+                onSave.accept(new Expense(nameField.getText(), categoryBox.getValue(), amount));
+                modal.close();
+            } catch (NumberFormatException ex) {
+                amountField.setStyle("-fx-border-color: red;");
+            }
+        });
+
+
+        layout.getChildren().addAll(new Label("Expense Details"), nameField, amountField, categoryBox, saveBtn);
+        modal.setScene(new Scene(layout, 300, 250));
+        modal.showAndWait();
+    }
+
 
     public Button getSummaryButton() {
         return summaryButton;
