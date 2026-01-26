@@ -19,7 +19,9 @@ public class SpendingView extends BorderPane {
     private Button openAddModalButton;
     private Consumer<Integer> onDeleteHandler;
 
-        public SpendingView() {
+        // MARK: Init
+        public SpendingView() 
+        {
         VBox headerBox = new VBox(15);
         headerBox.setAlignment(Pos.CENTER);
         headerBox.setPadding(new Insets(20));
@@ -55,6 +57,7 @@ public class SpendingView extends BorderPane {
     }
 
 
+    // MARK: addExpenseRow
     public void addExpenseRow(int idx, String name, String catName, String color, double amount) {
         HBox row = new HBox(10);
         row.setPrefSize(450, 40);
@@ -78,6 +81,7 @@ public class SpendingView extends BorderPane {
     }
 
 
+    // MARK: showAddExpenseModal
     public void showAddExpenseModal(Consumer<Expense> onSave) {
         Stage modal = new Stage();
         modal.initModality(Modality.APPLICATION_MODAL); // Blocks the main window
@@ -116,6 +120,7 @@ public class SpendingView extends BorderPane {
     }
 
 
+    // MARK: getSummaryButton
     public Button getSummaryButton() {
         return summaryButton;
     }
