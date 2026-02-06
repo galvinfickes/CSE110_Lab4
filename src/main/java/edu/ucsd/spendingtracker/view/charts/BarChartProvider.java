@@ -20,6 +20,12 @@ public class BarChartProvider implements IChartProvider {
         });
 
         chart.getData().add(series);
+        for (XYChart.Data<String, Number> entry : series.getData()) {
+            String color = Category.valueOf(entry.getXValue()).color;
+            Node bar = entry.getNode();
+            
+            if (bar != null) { bar.setStyle("-fx-bar-fill: " + color + ";"); }
+        }
 
         chart.setLegendVisible(false);
         return chart;
