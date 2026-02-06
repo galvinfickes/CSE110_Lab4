@@ -3,6 +3,7 @@ package edu.ucsd.spendingtracker.model;
 import java.util.List;
 import edu.ucsd.spendingtracker.repository.ExpenseRepository;
 
+
 public class Model {
     private final ExpenseRepository repository;
 
@@ -14,6 +15,10 @@ public class Model {
         repository.addExpense(e);
     }
 
+    public void deleteExpense(int expenseId) {
+        repository.deleteExpense(expenseId);
+    }
+
     public List<Expense> getExpenses() {
         return repository.getExpenses();
     }
@@ -21,4 +26,5 @@ public class Model {
     public double getTotalSpending() {
         return repository.getTotal();
     }
+    
 }
